@@ -6,8 +6,9 @@ In this example, Micron 29F64G08CBABA was used.
 https://github.com/rockchip-linux/rkbin
 
 ## Useful Tools and Files
-* rkdeveloptool
-* rkflashtool
+* rkdeveloptool (offical)
+* rkflashtool (3rd party)
+* upgrade_tool (offical)
 * rk3368_loader_v2.00.256.bin
 
 ## Detecting Flash Memory
