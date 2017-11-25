@@ -125,7 +125,7 @@ rkflashtool: info: Flash Info:
 	Flash CS: <0>
 </pre>
 
-## Discussion
+## Findings
 While using 29F64G08CBABA and try to program the flash memory using rkflashtool, some problems were found:
 1. Program parameter at offset 0, will find duplicate parameter content at 0x4000, 0x8000 ...
 2. Cannot write exactly number of sectors by using "rkflashtool w 0 4 < file" command. Even the file is only have 1500 bytes, the flashtool would still program 16384 bytes
