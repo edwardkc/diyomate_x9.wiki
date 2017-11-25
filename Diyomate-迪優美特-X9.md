@@ -3,16 +3,17 @@ Diyomate (迪優美特) X9 RK3368 1G RAM version built in a 8GB flash. It is eas
 In this example, Micron 29F64G08CBABA was used.
 
 ## Download Useful Binaries
-https://github.com/rockchip-linux/rkbin
+git clone https://github.com/rockchip-linux/rkbin.git
 
 ## Useful Tools and Files
 * rkdeveloptool (offical)
-* rkflashtool (3rd party)
 * upgrade_tool (offical)
-* rk3368_loader_v2.00.256.bin
+* rkflashtool 5.2 (developed by neobsd)
+* rk3368_loader_v2.00.256.bin (Bootable loader contains "BOOTf" at start bytes)
 
 ## Detecting Flash Memory
-Some flash memories are not detected by the MASK ROM USB loader. 29F64G08CBABA is one of flash memories that is detected by the MASK ROM. 
+Some flash memories are not detected in MASK ROM mode.
+29F64G08CBABA is one of flash memories that cannot be detected by the MASK ROM. 
 
 <pre>
 # sudo rkflashtool n
@@ -123,3 +124,9 @@ rkflashtool: info: Flash Info:
 	Access Time: 32
 	Flash CS: <0>
 </pre>
+
+## Discussion
+While using 29F64G08CBABA and try to program the flash memory using rkflashtool, some problems were found:
+1. Program parameter at offset 0, will find duplicate parameter content at 0x4000, 0x8000 ...
+2. Cannot write exactly number of sectors by using "rkflashtool w 0 4 < file" command. Even the file is only have 1500 bytes, the flashtool would still program 16384 bytes
+3. upgrade_tool seems can fix the above issues, but have to prepare update.img file 
