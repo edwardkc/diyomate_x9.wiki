@@ -134,7 +134,7 @@ While using 29F64G08CBABA and try to program the flash memory using rkflashtool,
 ## Recovery Image
 Unpack recovery.img
 <pre>
-unmkbootimg ../recovery.img
+unmkbootimg -i ../recovery.img
 </pre>
 
 Pack recovery.img
