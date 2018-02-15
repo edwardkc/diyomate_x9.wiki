@@ -131,5 +131,16 @@ While using 29F64G08CBABA and try to program the flash memory using rkflashtool,
 2. Cannot write exactly number of sectors by using "rkflashtool w 0 4 < file" command. Even the file is only have 1500 bytes, the flashtool would still program 16384 bytes
 3. upgrade_tool seems can fix the above issues, but have to prepare update.img file 
 
+## Recovery Image
+Unpack recovery.img
+<pre>
+unmkbootimg ../recovery.img
+</pre>
+
+Pack recovery.img
+<pre>
+mkbootimg --base 0x60400000 --pagesize 16384 --ramdisk_offset 0x62000000 --second_offset 0x60f00000 --tags_offset 0x60088000 --kernel kernel --ramdisk ramdisk.cpio.gz --second second_bootloader -o ../recovery.img
+</pre>
+
 ## Reference
 https://en.opensuse.org/HCL:GeekBox
