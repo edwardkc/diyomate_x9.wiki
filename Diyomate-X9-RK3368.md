@@ -142,5 +142,12 @@ Pack recovery.img
 mkbootimg --base 0x60400000 --pagesize 16384 --ramdisk_offset 0x62000000 --second_offset 0x60f00000 --tags_offset 0x60088000 --kernel kernel --ramdisk ramdisk.cpio.gz --second second_bootloader -o ../recovery.img
 </pre>
 
+## Build Linux as a recovery image for debugging
+* Compile buildroot (use buildroot-2017.112)
+* Reuse rasberrypi3_64_defconfig in buildroot
+* Create rootfs.cpio.gz
+* Unpack recovery.img and replace ramdisk.cpio.gz with the new created rootfs.cpio.gz
+* Pack recovery.img
+
 ## Reference
 https://en.opensuse.org/HCL:GeekBox
