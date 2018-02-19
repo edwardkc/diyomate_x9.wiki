@@ -132,6 +132,10 @@ While using 29F64G08CBABA and try to program the flash memory using rkflashtool,
 3. upgrade_tool seems can fix the above issues, but have to prepare update.img file 
 
 ## Recovery Image
+recovery.img consists of:
+1. kernel (Image format)
+2. ramdisk.cpio.gz 
+3. second_bootloader (RSCE header, should be equivalent to resource.img)
 Unpack recovery.img
 <pre>
 unmkbootimg -i ../recovery.img
