@@ -161,5 +161,8 @@ resource_tool --image=resource.img --unpack<br>
 pack resource.img<br>
 ./resource_tool --image=../resource.img --pack logo.bmp rk-kernel.dtb 
 
+##Decompile Device Tree File
+dtc -I dtb -O dts -o rk-kernel.dts rk-kernel.dtb
+
 ## Reference
 https://en.opensuse.org/HCL:GeekBox
