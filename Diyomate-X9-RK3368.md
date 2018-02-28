@@ -155,10 +155,10 @@ mkbootimg --base 0x60400000 --pagesize 16384 --ramdisk_offset 0x62000000 --secon
 
 
 ## resource.img
-unpack resource.img to out folder
-resource_tool --image=resource.img --unpack
+unpack resource.img to out folder<br>
+resource_tool --image=resource.img --unpack<br>
 
-pack resource.img
+pack resource.img<br>
 ./resource_tool --image=../resource.img --pack logo.bmp rk-kernel.dtb 
 
 ## Reference
