@@ -153,5 +153,9 @@ mkbootimg --base 0x60400000 --pagesize 16384 --ramdisk_offset 0x62000000 --secon
 * Unpack recovery.img and replace ramdisk.cpio.gz with the new created rootfs.cpio.gz
 * Pack recovery.img
 
+## Pack resource.img
+Example:
+./resource_tool --image=../resource.img --pack logo.bmp rk-kernel.dtb 
+
 ## Reference
 https://en.opensuse.org/HCL:GeekBox
